@@ -1,0 +1,25 @@
+# Example configuration for PGN filtering and position sampling.
+
+source:
+  pgn_paths:
+    - data/raw/lichess_db_standard_rated_2026-01.pgn.zst
+
+filters:
+  rated_only: true
+  human_only: true
+  speed: blitz
+  min_rating: 1200
+  max_rating: 2200
+  exclude_bots: true
+  min_game_ply: 20
+
+sampling:
+  skip_first_plies: 10
+  min_ply: 16
+  max_ply: 80
+  max_positions_per_game: 3
+  sample_strategy: uniform_per_game
+
+output:
+  raw_candidates_dir: data/interim/candidates
+  shard_rows: 50000

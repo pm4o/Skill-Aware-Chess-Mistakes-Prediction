@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill-Aware Chess Risk Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Skill-Aware Chess Mistakes Prediction</p>
+        <h1>Predict human mistakes from position, rating, and clock pressure.</h1>
+        <p class="lede">
+          This demo runs three local models: a blunder-risk model,
+          a mistake-or-worse risk model, and a basic full move-quality distribution.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="board-panel card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Position</p>
+            <h2>Board Preview</h2>
+          </div>
+          <div class="turn-chip" id="turn-chip">White to move</div>
+        </div>
+        <div id="board" class="board" aria-label="Chess board"></div>
+        <div class="board-meta" id="board-meta">Paste a FEN to render the board.</div>
+      </div>
+
+      <div class="form-panel card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Inputs</p>
+            <h2>Game Context</h2>
+          </div>
+        </div>
+
+        <form id="predict-form" class="predict-form">
+          <label>
+            <span>FEN</span>
+            <textarea id="fen" name="fen" rows="3">r2q1rk1/pp2bppp/2npbn2/2p1p3/2P1P3/2NP1NP1/PP2PPBP/R1BQ1RK1 w - - 0 9</textarea>
+          </label>
+
+          <div class="grid-two">
+            <label>
+              <span>Your rating</span>
+              <input id="rating" name="rating" type="number" min="100" max="3500" value="1700" required>
+            </label>
+            <label>
+              <span>Opponent rating</span>
+              <input id="opponent_rating" name="opponent_rating" type="number" min="100" max="3500" placeholder="defaults to your rating">
+            </label>
+          </div>
+
+          <div class="grid-two">
+            <label>
+              <span>Clock time</span>
+              <input id="time_left" name="time_left" type="text" value="1:30" required>
+              <small>Use seconds like <code>90</code> or clock format like <code>1:30</code>.</small>
+            </label>
+            <label>
+              <span>Increment</span>
+              <input id="increment" name="increment" type="text" value="0">
+              <small>Optional. Defaults to <code>0</code>.</small>
+            </label>
+          </div>
+
+          <details class="advanced">
+            <summary>Advanced timing options</summary>
+            <div class="grid-two advanced-grid">
+              <label>
+                <span>Initial time</span>
+                <input id="initial_time" name="initial_time" type="text" placeholder="defaults to current clock">
+              </label>
+              <label>
+                <span>Previous move think time</span>
+                <input id="prev_move_time" name="prev_move_time" type="text" placeholder="optional">
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn">Run Models</button>
+            <div class="status" id="status">Ready.</div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="risk-grid">
+        <div class="card risk-card">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Model 1</p>
+              <h2>Blunder Risk</h2>
+            </div>
+          </div>
+          <div id="blunder-result" class="risk-body empty-state">Waiting for prediction.</div>
+        </div>
+
+        <div class="card risk-card">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Model 2</p>
+              <h2>Mistake-or-Worse Risk</h2>
+            </div>
+          </div>
+          <div id="mistake-result" class="risk-body empty-state">Waiting for prediction.</div>
+        </div>
+      </div>
+
+      <div class="card distribution-card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Model 3</p>
+            <h2>Move-Quality Distribution</h2>
+          </div>
+        </div>
+        <p class="distribution-caption">
+          Secondary view: the full multiclass distribution is useful for shape and uncertainty,
+          but the two risk models above are the much stronger practical signals.
+        </p>
+        <div id="distribution-results" class="bars empty-state">Run the models to see probabilities.</div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Inference Context</p>
+            <h2>Engine Snapshot</h2>
+          </div>
+        </div>
+        <div id="meta-result" class="meta-grid empty-state">Engine summary will appear here.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

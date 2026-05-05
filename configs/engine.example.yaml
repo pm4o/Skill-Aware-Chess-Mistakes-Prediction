@@ -1,0 +1,21 @@
+# Example configuration for Stockfish labeling.
+
+engine:
+  stockfish_path: C:/engines/stockfish/stockfish.exe
+  depth: 12
+  multipv_pre_move: 2
+  threads_per_worker: 1
+  hash_mb: 256
+
+runtime:
+  worker_count: 8
+  batch_size: 256
+  parquet_rows_per_shard: 50000
+  output_dir: data/processed/labeled_depth12
+
+scoring:
+  mate_cp_base: 10000
+  mate_cp_step: 100
+  good_threshold_cp: 50
+  inaccuracy_threshold_cp: 150
+  blunder_threshold_cp: 300
